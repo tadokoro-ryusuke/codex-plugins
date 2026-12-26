@@ -38,6 +38,10 @@ to plan or execute their own work is not a handoff; use the normal entrypoints.
 - Use the sandbox and approval settings the session was started with. Do not
   ask for broader access to finish faster; if the assignment cannot be met
   inside them, return `blocked`.
+- In Persistent mode, let the handoff bound the work: its outcome, write set,
+  stop conditions, and any time limit take precedence over continuing, retrying,
+  or adding follow-up work. Return as soon as the acceptance criteria are met or a
+  stop condition applies.
 
 ## Do the work
 
