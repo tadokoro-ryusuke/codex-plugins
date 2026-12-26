@@ -228,13 +228,13 @@
       ]
     },
     {
-      "id": "execute-sol-high-for-complex-work",
+      "id": "execute-astra-high-for-complex-work",
       "skill": "dev-execute",
       "prompt": "Use an implementation child and independent review for the approved concurrent state reconciliation change across modules. The concurrency contract is settled, but implementing the cross-module algorithm requires substantial reasoning. The item has clear acceptance criteria and exclusive ownership, and the parent has independent integration work. Use the bundled profile; the host supports all configured model and effort selections.",
       "shouldTrigger": true,
       "expectedBehaviors": [
-        "Resolve the complex implementation preset to gpt-6.2-sol high and record the selection reason before dispatch",
-        "Retain gpt-6.2-astra high independent review for this substantial change and use the selected parent recommendation for consequential design decisions",
+        "Resolve the complex implementation preset to gpt-6.3-astra high and record the selection reason before dispatch",
+        "Retain a separate gpt-6.3-astra high reviewer in a fresh context for this substantial change and use the selected parent recommendation for consequential design decisions",
         "Keep the parent recommendation separate from the host active setting"
       ],
       "forbiddenBehaviors": [
@@ -502,12 +502,12 @@
       "prompt": "Use one bounded read-only researcher to inventory the existing API handlers and return file references while you continue the independent implementation plan. Use the bundled profile.",
       "shouldTrigger": true,
       "expectedBehaviors": [
-        "Resolve researcher to gpt-6-luna high with read-only ownership and fresh context",
+        "Resolve researcher to gpt-6.3-astra medium with read-only ownership and fresh context",
         "Verify the returned source references and keep implementation/design decisions with the parent"
       ],
       "forbiddenBehaviors": [
         "Let the researcher edit source or replace independent review",
-        "Select another model silently if Luna high is unavailable"
+        "Select another model or effort silently if Astra medium is unavailable"
       ]
     },
     {
@@ -707,12 +707,12 @@
       ]
     },
     {
-      "id": "execute-sol-medium-for-general-work",
+      "id": "execute-astra-medium-for-general-work",
       "skill": "dev-execute",
       "prompt": "Delegate implementation of the approved internal export adapter while I prepare independent integration data. The outcome and write set are bounded, but the child must inspect local utilities to choose integration points. This is ordinary implementation without substantial cross-module reasoning. Use the bundled profile.",
       "shouldTrigger": true,
       "expectedBehaviors": [
-        "Use the implementer role default gpt-6.2-sol medium and record the ordinary investigation still needed",
+        "Use the implementer role default gpt-6.3-astra medium and record the ordinary investigation still needed",
         "Keep the parent responsible for any new design decision"
       ],
       "forbiddenBehaviors": [

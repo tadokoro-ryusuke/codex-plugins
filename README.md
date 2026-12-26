@@ -93,13 +93,13 @@ Use the bundled profile as follows after choosing whether delegation helps:
 
 | Work | Model / effort | Selection |
 | --- | --- | --- |
-| Parent design, integration and acceptance | GPT-6.2 Astra / high | Host recommendation |
-| General delegated implementation | GPT-6.2 Sol / medium | Implementer default |
+| Parent design, integration and acceptance | GPT-6.3 Astra / high | Host recommendation |
+| General delegated implementation | GPT-6.3 Astra / medium | Implementer default |
 | Short mechanical edits with exact checks | GPT-6 Luna / high | `routine` preset |
 | Settled behavior, named files, local dependencies, independent checks | GPT-6 Luna / max | `bounded` preset |
-| Complex delegated implementation or bounded technical investigation | GPT-6.2 Sol / high | `complex` preset |
-| Required independent review | GPT-6.2 Astra / high | Reviewer default |
-| Bounded read-only source lookup or log classification | GPT-6 Luna / high | Researcher default |
+| Complex delegated implementation or bounded technical investigation | GPT-6.3 Astra / high | `complex` preset |
+| Required independent review | GPT-6.3 Astra / high | Reviewer default |
+| Bounded read-only source lookup or log classification | GPT-6.3 Astra / medium | Researcher default |
 
 Keep ambiguous requirements, root-cause judgment and consequential design decisions
 with the parent. Return changed assumptions before widening a child's scope.
@@ -167,12 +167,25 @@ Its helper prepares a disposable repository and grades behavior independently of
 candidate-written tests. The helper itself does not call a model; native dispatch,
 effective model metadata, and observed outcomes are recorded separately. The
 procedure also defines matched parent-only, parent-with-review, and delegated
-comparisons, plus model/effort comparisons against the prior Astra high baseline.
+comparisons, plus model/effort comparisons against the prior Sol medium default.
 Required-review cases exclude the parent-only arm. A schema pass
 or one native smoke does not establish a quality, cost, or latency advantage.
 
 ### Source update migration
 
+- `dev-core` 5.9.0 (2026-12-26): move the bundled execution profile to
+  `gpt-6.3-astra` for the parent recommendation and the reviewer (high, from GPT-6.2
+  Astra), the implementer default (medium) and the `complex` preset (high, both from
+  GPT-6.2 Sol), and the researcher (medium, from GPT-6 Luna at high). The `routine`
+  and `bounded` presets stay on GPT-6 Luna. This is a maintainer preference, not a
+  measured result: no comparative run backs it. Expect higher usage for research,
+  because Astra draws far more of a Codex allowance than Luna does; a user or project
+  can still select Luna explicitly for high-volume lookups. A custom profile or an
+  explicit model/effort selection is untouched. On a host without `gpt-6.3-astra`, the
+  resolver reports the model as unavailable for these child selections instead of
+  falling back; it does not check the parent setting. Also state in the external
+  handoff contract that the handoff bounds a session running in Persistent mode.
+  Reinstall and start a new task to load the change.
 - `dev-core` 5.8.0 (2026-11-18): move the bundled execution profile to the GPT-6.2
   model IDs (`gpt-6.2-astra` for the parent recommendation and reviewer,
   `gpt-6.2-sol` for the implementer default and the `complex` preset). Roles,
