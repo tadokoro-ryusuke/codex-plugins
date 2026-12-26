@@ -123,6 +123,19 @@ class ExecutionRoleTests(unittest.TestCase):
                 self.assert_rejected(result)
                 self.assertIn(message, result.stderr)
 
+    def test_custom_researcher_missing_model_does_not_fall_back_to_reviewer(self):
+        profile = json.loads(self.profile.read_text())
+        profile["roles"]["researcher"] = {"model": "gpt-6-luna", "reasoning_effort": "high",
+                                         "write_policy": "read-only"}
+        self.profile.write_text(json.dumps(profile))
+        capabilities = self.write_json("no-research-model.json", {
+            "can_select_model": True, "can_select_effort": True,
+            "models": {"gpt-6.3-astra": ["high"]}})
+        result = self.run_resolver("--role", "researcher", "--capabilities", str(capabilities),
+                                   "--profile", str(self.profile))
+        self.assert_rejected(result)
+        self.assertIn("model is unavailable: gpt-6-luna", result.stderr)
+
     def test_optional_researcher_is_validated_when_present(self):
         for value in (None, {"model": "gpt-5.6-sol", "reasoning_effort": "medium",
                              "write_policy": "scoped-write"}):
